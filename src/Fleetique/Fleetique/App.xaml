@@ -10,7 +10,8 @@
                 <ResourceDictionary>
                     <local:AppBootstrapper x:Key="Bootstrapper"/>
                 </ResourceDictionary>
-                <materialDesign:BundledTheme PrimaryColor="Teal" SecondaryColor="Orange" />
+                <materialDesign:BundledTheme BaseTheme="Dark" PrimaryColor="Teal" SecondaryColor="Orange" />
+                
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign3.Defaults.xaml" />
                 <ResourceDictionary Source="pack://application:,,,/MaterialDesignColors;component/Themes/Recommended/Primary/MaterialDesignColor.DeepPurple.xaml" />
 
