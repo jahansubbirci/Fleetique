@@ -14,7 +14,7 @@ namespace WpfBoilerPlate.Models
         public string Name
         {
             get { return name; }
-            set { if (name != null) { name = value; OnPropertyChanged(nameof(Name)); } }
+            set { if (value != null) { name = value; OnPropertyChanged(nameof(Name)); } }
         }
 
         private string url;

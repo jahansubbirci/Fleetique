@@ -10,9 +10,19 @@ namespace Fleetique.ViewModels
 {
     public class HomeViewModel : Screen
     {
-        public HomeViewModel()
+        private readonly SimpleContainer container;
+        public CarrierViewModel CarrierViewModel { get; }
+
+        public HomeViewModel(SimpleContainer container)
         {
+            this.container = container;
+            CarrierViewModel = container.GetInstance<CarrierViewModel>();
+
         }
+     
+        
+
+     
 
 
 

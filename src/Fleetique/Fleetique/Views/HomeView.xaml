@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:md="http://materialdesigninxaml.net/winfx/xaml/themes"
         xmlns:local="clr-namespace:Fleetique.Views"
+        xmlns:cal="http://www.caliburnproject.org"
         mc:Ignorable="d"
         Title="Home" Height="450" Width="800"
         Loaded="Window_Loaded">
@@ -13,10 +14,12 @@
             <RowDefinition Height="10"></RowDefinition>
             <RowDefinition Height="60"></RowDefinition>
             <RowDefinition Height="*"></RowDefinition>
+            <RowDefinition Height="50"></RowDefinition>
             <RowDefinition Height="10"></RowDefinition>
         </Grid.RowDefinitions>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="10"></ColumnDefinition>
+            
             <ColumnDefinition Width="*"></ColumnDefinition>
             <ColumnDefinition Width="10"></ColumnDefinition>
         </Grid.ColumnDefinitions>
@@ -27,10 +30,20 @@
                      Height="35"
                      >
                 <Grid HorizontalAlignment="Stretch">
-
-                    <Grid >
+                    <Grid Background="SkyBlue"  HorizontalAlignment="Stretch" >
+                    <Image
+                        Source="./../Resources/maersklogo.png"
+                        HorizontalAlignment="Left"
+                        VerticalAlignment="Center"
+                        Margin="10,0,0,0"
+                        Width="120"
+                        
+                        ></Image>
+                    </Grid>
+                    <Grid>
                         <MediaElement Panel.ZIndex="100"
         HorizontalAlignment="Center"
+                                      
         VerticalAlignment="Center"
         Width="40"
         Height="40"
@@ -63,8 +76,7 @@
 
                         </MediaElement>
                     </Grid>
-
-
+                   
                     <TextBlock 
                     Text="Fleetique"
                     Foreground="SteelBlue"
@@ -77,18 +89,50 @@
                     
                 </Grid>
             </md:Card>
+            <Grid>
+               
+            </Grid>
         </Grid>
         <Grid Grid.Column="1" Grid.Row="2" Background="SteelBlue">
-           
+            
             <md:Card 
-                Margin="10"
+                Margin="10,50,10,10"
                 Background="AliceBlue">
-                <ComboBox x:Name="CarrierCombo"
-                          ItemsSource="{Binding Carriers}" SelectedItem="{Binding SelectedCarrier}"
-                          Style="{DynamicResource MaterialDesignDataGridComboBox}">
-                    
-                </ComboBox>
+             
+                <Grid>
+                    <ContentControl x:Name="CarrierViewModel" />
+             
+                </Grid>
             </md:Card>
+            <StackPanel Orientation="Horizontal">
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+       Grid.Row="3" Margin="20,0,10,20"
+      
+      
+      >
+                <md:PackIcon Foreground="White" Kind="Copyright"/>
+                    <TextBlock 
+                    
+                    Foreground="White"
+                    Margin="5,0,0,0"
+                    FontFamily="Maersk Header"><Hyperlink NavigateUri="https://terms.maersk.com/">A.P. Moller Maersk</Hyperlink></TextBlock>
+                </StackPanel>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Bottom" HorizontalAlignment="Left"
+       Grid.Row="3" Margin="100,0,10,20">
+                <md:PackIcon Kind="ContactMailOutline" Foreground="White"/>
+
+                    <TextBlock 
+                               Foreground="White"
+                               Margin="5,0,0,0"
+                               FontFamily="Maersk Header"
+                               
+                               >
+                        
+                        <Hyperlink NavigateUri="mailto:subbir.jahan@lns.maersk.com" RequestNavigate="Hyperlink_RequestNavigate">MSJ046</Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </StackPanel>
         </Grid>
+        
     </Grid>
 </Window>

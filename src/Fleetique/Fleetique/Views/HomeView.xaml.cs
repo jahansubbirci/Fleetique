@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -49,8 +50,9 @@ namespace Fleetique.Views
             IconPlayer_MediaEnded(sender,e);
         }
 
-       
-
-       
+        private void Hyperlink_RequestNavigate(object sender, System.Windows.Navigation.RequestNavigateEventArgs e)
+        {
+           
+        }
     }
 }
